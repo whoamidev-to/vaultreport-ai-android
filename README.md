@@ -1,49 +1,55 @@
 # VaultReport AI Android
 
-APK install langsung untuk penggunaan pribadi. Aplikasi membungkus UI web
-offline dalam Android WebView dan memakai application ID
-`com.whoamidev.vaultreportai`.
+Aplikasi Flutter native untuk penggunaan pribadi, dengan application ID
+`com.whoamidev.vaultreportai`. Data jurnal, catatan, profil, folder, dan draf
+disimpan lokal dalam satu vault terenkripsi AES-256-GCM. Kunci vault dan
+verifikasi PIN disimpan melalui Android Keystore menggunakan
+`flutter_secure_storage`.
 
 ## Pasang
 
 Unduh `app-debug.apk` dari bagian **Releases**, buka file di Android, lalu
-izinkan pemasangan dari browser/file manager bila diminta. Build awal ini
-debug-signed untuk dicoba. Kunci debug pada runner tidak tetap, sehingga APK
-berikutnya mungkin tidak bisa dipasang sebagai pembaruan. Sebelum uninstall,
-ekspor backup `.vault` dan pastikan passphrase tersedia.
+izinkan pemasangan dari browser/file manager bila diminta. APK debug
+ditandatangani dengan kunci sementara pada runner; APK dari build berikutnya
+mungkin tidak dapat dipasang sebagai pembaruan. Ekspor backup `.vault` sebelum
+menghapus aplikasi atau memasang ulang.
 
-Saat pertama dibuka, buat passphrase minimal 12 karakter. Catatan, profil,
-jurnal, dan draf laporan disimpan di penyimpanan aplikasi dalam bentuk
-AES-256-GCM; kuncinya diturunkan dengan PBKDF2-SHA-256 (310.000 iterasi).
-Passphrase tidak dapat dipulihkan. Backup `.vault` berisi ciphertext; simpan
-file backup dan passphrase di tempat terpisah dan aman.
+Saat pertama dibuka, buat PIN 6 digit. Data vault dienkripsi dengan
+AES-256-GCM; PIN diverifikasi menggunakan PBKDF2-HMAC-SHA-256 dan salt acak.
+Backup `.vault` memakai passphrase terpisah minimal 12 karakter. Simpan file
+backup dan passphrase di tempat berbeda. PIN dan passphrase tidak dapat
+dipulihkan jika terlupa.
 
-Aplikasi tidak meminta izin internet dan tidak mengirim data ke server.
-`FLAG_SECURE` digunakan untuk mengurangi tangkapan layar dan pratinjau aplikasi
-di Android.
+Aplikasi bekerja offline dan tidak mengirim isi vault ke server. Biometrik
+dapat diaktifkan dari tab Brankas. Lindungi perangkat dan backup; enkripsi
+aplikasi tidak melindungi data dari perangkat yang sudah dibuka dan
+dikompromikan.
 
 ## Build otomatis dan rilis APK
 
-GitHub Actions membangun APK debug pada push ke `main`. Tag `v*` menerbitkan
-APK debug-signed pada GitHub Release. Signing key rilis tetap belum
-dikonfigurasi karena sesi ini tidak memiliki izin menulis repository secrets.
-Untuk pembaruan yang bisa dipasang di atas versi lama, pemilik repository perlu
-mengatur secrets berikut di **Settings → Secrets and variables → Actions** dan
-mengubah workflow untuk memakai `assembleRelease`:
+GitHub Actions menjalankan analisis Flutter dan membangun APK debug pada push
+ke `main`. Tag `v*` menerbitkan APK debug-signed pada GitHub Release. Kunci
+debug runner tidak tetap; pembaruan antar-build tidak dijamin dapat dipasang
+di atas versi lama. Untuk distribusi berkelanjutan, pemilik repository perlu
+mengatur signing key Android release di Actions Secrets dan mengubah workflow
+agar membangun varian release:
 
 `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`,
 dan `ANDROID_KEY_PASSWORD`.
 
 Jangan pernah memasukkan file keystore atau password ke source repository.
 
-## Batas prototipe
+## Fitur dan batasan saat ini
 
-Ini adalah wrapper Android offline untuk antarmuka web, bukan aplikasi Flutter
-native. Biometrik, OCR, AI, dan ekstraksi isi berkas belum diimplementasikan.
-Pemilih berkas pada layar scan saat ini hanya membaca nama berkas untuk
-pratinjau; lampiran media tidak disimpan di vault. Ekspor laporan tersedia
-sebagai dokumen Word kompatibel dan melalui dialog cetak Android.
+Sudah tersedia: lima tab utama, PIN/biometrik untuk masuk, penyimpanan vault
+terenkripsi, CRUD jurnal dan catatan (termasuk checklist/catatan terkunci),
+profil PKL, folder, editor draf, sinkronisasi jurnal ke draf, backup/pemulihan
+terenkripsi, dan berbagi ringkasan.
 
-Sebelum memasukkan data penting, uji pembuatan vault, kunci/buka ulang,
-backup/pemulihan, serta pemasangan APK pada perangkat Android yang akan
-digunakan.
+OCR/ekstraksi tabel, lampiran foto/video, voice-to-text, pemrosesan AI, dan
+ekspor DOCX/PDF belum tersedia. Pemilih dokumen pada halaman laporan saat ini
+hanya mengonfirmasi nama berkas; AI Edit dan tombol ekspor memberi status
+belum tersedia, bukan menghasilkan dokumen palsu.
+
+Sebelum memasukkan data penting, uji PIN, biometrik, backup, dan pemulihan
+pada perangkat Android yang akan digunakan.

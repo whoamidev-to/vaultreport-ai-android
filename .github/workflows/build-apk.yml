@@ -22,27 +22,29 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2.24.0
         with:
-          packages: platform-tools
+          channel: stable
+          cache: true
 
-      - name: Install Android platform
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Generate Android project files
+        run: ./tool/bootstrap_android.sh
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: "8.11.1"
+      - name: Resolve Flutter dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart source
+        run: flutter analyze
 
       - name: Build debug APK
-        run: gradle --no-daemon :app:assembleDebug
+        run: flutter build apk --debug
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v7
         with:
           name: vaultreport-ai-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -52,10 +54,10 @@ jobs:
         with:
           name: VaultReport AI ${{ github.ref_name }}
           body: |
-            Debug-signed direct-install Android APK for personal testing.
+            Flutter Android app for personal testing.
 
             Install the APK on Android and allow installation from this browser/source when prompted.
             This build uses a runner-generated debug signing key. Later APK builds may have a different
             key and cannot update this installation in place. Export an encrypted .vault backup before
-            uninstalling. The app stores vault data locally; keep the passphrase and backups safe.
-          files: app/build/outputs/apk/debug/app-debug.apk
+            uninstalling. Keep the PIN and backup passphrase safe.
+          files: build/app/outputs/flutter-apk/app-debug.apk
