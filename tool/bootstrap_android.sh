@@ -2,6 +2,7 @@
 set -euo pipefail
 
 flutter create --platforms=android --org com.whoamidev --project-name vaultreportai .
+rm -f test/widget_test.dart
 
 activity_dir="android/app/src/main/kotlin/com/whoamidev/vaultreportai"
 mkdir -p "$activity_dir"

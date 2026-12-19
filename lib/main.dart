@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'dart:ui';
@@ -483,7 +484,7 @@ class _VaultReportAppState extends State<VaultReportApp> {
         titleTextStyle: TextStyle(
           color: scheme.onSurface,
           fontSize: 20,
-          fontWeight: FontWeight.w750,
+          fontWeight: FontWeight.w700,
         ),
       ),
       cardTheme: CardThemeData(
@@ -1117,7 +1118,8 @@ class _HomePage extends StatelessWidget {
     final profile = store.profile;
     final name = (profile['name'] as String? ?? '').trim();
     final company = (profile['company'] as String? ?? '').trim();
-    final progress = (profile['progress'] as num? ?? 0).toDouble().clamp(0, 100);
+    final progress =
+        (profile['progress'] as num? ?? 0).toDouble().clamp(0, 100).toDouble();
     final hour = DateTime.now().hour;
     final greeting = hour < 11
         ? 'Selamat Pagi'
@@ -1291,7 +1293,7 @@ class _ProjectCard extends StatelessWidget {
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 17,
-                        fontWeight: FontWeight.w750,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 5),
@@ -1445,7 +1447,7 @@ class _JournalCard extends StatelessWidget {
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.primary,
                       fontSize: 12,
-                      fontWeight: FontWeight.w750,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -1680,7 +1682,7 @@ class _NoteCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     note['title'] as String? ?? 'Catatan',
-                    style: const TextStyle(fontWeight: FontWeight.w750),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
                 _CategoryPill(note['category'] as String? ?? 'Umum'),
@@ -2050,7 +2052,7 @@ class _JournalFormState extends State<_JournalForm> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
-              value: _status,
+              initialValue: _status,
               decoration: const InputDecoration(labelText: 'Status'),
               items: const [
                 DropdownMenuItem(
@@ -2145,7 +2147,7 @@ class _NoteFormState extends State<_NoteForm> {
             ),
             const SizedBox(height: 11),
             DropdownButtonFormField<String>(
-              value: _category,
+              initialValue: _category,
               decoration: const InputDecoration(labelText: 'Kategori'),
               items: const [
                 DropdownMenuItem(value: 'Ide', child: Text('Ide')),
@@ -2297,7 +2299,7 @@ class _VaultPageState extends State<_VaultPage> {
       ),
     );
     if (result == true) {
-      final updated = {
+      final Map<String, dynamic> updated = {
         for (final entry in fields.entries) entry.key: entry.value.text.trim(),
       };
       updated['progress'] =
@@ -2880,44 +2882,6 @@ class _FormatButton extends StatelessWidget {
             decoration: underline ? TextDecoration.underline : null,
           ),
         ),
-      );
-}
-
-class _DialogField extends StatelessWidget {
-  const _DialogField({
-    required this.controller,
-    required this.label,
-    this.keyboardType,
-  });
-
-  final TextEditingController controller;
-  final String label;
-  final TextInputType? keyboardType;
-
-  @override
-  Widget build(BuildContext context) => TextField(
-        controller: controller,
-        keyboardType: keyboardType,
-        decoration: InputDecoration(labelText: label),
-      );
-}
-
-class _InfoButton extends StatelessWidget {
-  const _InfoButton({
-    required this.label,
-    required this.icon,
-    required this.onPressed,
-  });
-
-  final String label;
-  final IconData icon;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-        onPressed: onPressed,
-        icon: Icon(icon),
-        label: Text(label),
       );
 }
 
