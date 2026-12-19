@@ -1,0 +1,8 @@
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+app/release-key.jks
+app/*.p12
+app/key.properties
