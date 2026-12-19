@@ -4,6 +4,8 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:cryptography/cryptography.dart';
+// Flutter Material remains the supported UI toolkit for this app.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -1796,12 +1798,12 @@ class _ReportPageState extends State<_ReportPage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
       children: [
-        Row(
+        const Row(
           children: [
-            const Expanded(
+            Expanded(
               child: _SectionTitle('Editor Laporan'),
             ),
-            const _StatusPill(
+            _StatusPill(
               label: 'AI belum terhubung',
               icon: Icons.info_outline,
               color: _indigo,
